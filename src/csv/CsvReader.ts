@@ -82,7 +82,7 @@ export default class CsvReader extends GenericSignalReader implements SignalStud
     // one has nothing to await, the parse having happened at setup, but the signature is the
     // override's to keep.
     // eslint-disable-next-line @typescript-eslint/require-await
-    override async _readSignalPart (start: number, end: number): Promise<SignalPartResult | null> {
+    protected override async _readSignalPart (start: number, end: number): Promise<SignalPartResult | null> {
         if (!this._csvData || !this._fileTypeHeader) {
             Log.error(`Cannot read signal part: CSV data has not been loaded.`, SCOPE)
             return null
